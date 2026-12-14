@@ -1,0 +1,24 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: es
+site_url: /
+display_url: /
+media_folder: images
+public_folder: /images
+
+collections:
+  - name: entradas
+    label: Entradas
+    label_singular: Entrada
+    folder: content/posts
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Fecha", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: "Texto", name: "body", widget: "markdown" }
