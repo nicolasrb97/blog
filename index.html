@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>work in progress</title>
+<meta name="description" content="work in progress — un blog de nicolas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11171e);--ink:light-dark(#1a2230,#e8eef5);--soft:light-dark(#5b6676,#a9b5c3);--plum:light-dark(#e3edf8,#18222e);--plum-ink:var(--ink);--acc:light-dark(#3d6d9e,#9cc3ea);--line:light-dark(#e3e8ee,#26303b);--yel:light-dark(#dbb13f,#f0d68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em;color:var(--yel)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sans{font-family:"DM Sans",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+<style>
+header.top{background:var(--plum);color:var(--plum-ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:600;text-decoration:none;color:var(--plum-ink);display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wip{font-size:12px;font-weight:400;color:var(--acc);border:1px solid var(--acc);border-radius:40px;padding:2px 10px;line-height:1.5}
+</style>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="work in progress, inicio"><span class="wip sans">work in progress</span></a>
+  </div>
+</header>
+
+<main id="home">
+<style>
+.hero{background:var(--plum);color:var(--plum-ink);padding-bottom:clamp(48px,8vw,110px)}
+.hero .wrap{padding-top:clamp(40px,8vw,110px)}
+.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;max-width:14em}
+.hero p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:30em;margin:0}
+.cta{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;padding:13px 22px;border-radius:40px;font-size:15px;font-weight:600}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p>hello world</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.posts{padding-block:clamp(40px,7vw,80px)}
+.posts h2{font-size:clamp(30px,4vw,42px);color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.card{text-decoration:none;display:flex;align-items:baseline;gap:clamp(12px,3vw,32px);padding:22px 8px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.card .meta{font-size:14px;color:var(--soft);flex:none;width:9.5em}
+.card h3{font-size:clamp(22px,3vw,28px);flex:1}
+.card:hover{background:var(--plum);padding-inline:16px}
+@media(max-width:600px){.card{flex-wrap:wrap;gap:4px 12px}.card .meta{width:100%}}
+.note{font-size:13px;color:var(--soft);margin-top:28px}
+</style>
+<section class="posts wrap" id="entradas-sec">
+  <div class="bar">
+    <h2>últimamente...</h2>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+</main>
+
+<style>
+article.post{display:none;padding-block:clamp(36px,6vw,72px)}
+.post .inner{max-width:680px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);text-decoration:none;font-size:15px;font-weight:600}
+.post .meta{font-size:14px;color:var(--soft);margin-top:20px}
+.post h1{font-size:clamp(36px,5.5vw,52px);line-height:1.05;margin:10px 0 28px}
+.post .body p,.post .body li{margin:0 0 1.2em;font-size:19px}
+.post .body h2,.post .body h3{color:var(--ink);margin:1.6em 0 .6em}
+.post .body img{max-width:100%;height:auto;border-radius:8px}
+.post .body a{color:var(--acc)}
+.empty{color:var(--soft);padding:22px 8px}
+.post blockquote{margin:1.6em 0;padding-left:20px;border-left:3px solid var(--acc);font-style:italic;font-size:22px;color:var(--soft)}
+.next{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{text-decoration:none}.next h3{font-size:26px;margin-top:6px}
+</style>
+<article class="post wrap" id="post"></article>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap sans"><span>nicolas</span><span>2026</span></div></footer>
+
+<style>
+@media (pointer:fine){html.cc,html.cc *{cursor:none!important}}
+#cur{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:light-dark(#f2c12e,#ffd95a);opacity:1;pointer-events:none;z-index:99;display:none}
+html.cc #cur{display:block}
+</style>
+<div id="cur" aria-hidden="true"></div>
+<script>
+{
+let posts=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})};
+const mins=p=>Math.max(1,Math.round(p.words/200));
+const L=document.getElementById("list"),P=document.getElementById("post"),H=document.getElementById("home");
+function drawList(){L.innerHTML=posts.length?posts.map(p=>`<a class="card" href="#${p.id}"><span class="meta sans">${fmt(p.date)}</span><h3>${esc(p.title)}</h3></a>`).join(""):`<p class="empty">Todavía no hay entradas.</p>`}
+function route(){
+ const h=location.hash.slice(1),i=posts.findIndex(p=>p.id===h);
+ if(i<0){P.style.display="none";H.style.display="";
+  const t={entradas:"entradas-sec"}[h];
+  if(t)document.getElementById(t).scrollIntoView();else if(h==="inicio")scrollTo(0,0);return}
+ const p=posts[i];
+ P.innerHTML=`<div class="inner"><a class="back sans" href="#entradas">← Todas las entradas</a><div class="meta sans">${fmt(p.date)} · ${mins(p)} min de lectura</div><h1>${esc(p.title)}</h1><div class="body">${p.html}</div></div>`;
+ H.style.display="none";P.style.display="block";scrollTo(0,0)}
+fetch("/posts.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{posts=d;drawList();route()}).catch(()=>{L.innerHTML=`<p class="empty">No se pudieron cargar las entradas.</p>`});
+addEventListener("hashchange",route);
+if(window.netlifyIdentity)netlifyIdentity.on("init",u=>{if(!u)netlifyIdentity.on("login",()=>{location.href="/admin/"})});
+if(matchMedia("(pointer:fine)").matches){
+ const c=document.getElementById("cur"),R=document.documentElement;
+ addEventListener("mousemove",e=>{R.classList.add("cc");c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+ document.addEventListener("mouseleave",()=>R.classList.remove("cc"));
+}
+}
+</script>
+</body>
+</html>
